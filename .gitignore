@@ -1,0 +1,7 @@
+# local per-project coach config — never publish a user's tuning
+.coach.json
+
+# OS / editor cruft
+.DS_Store
+node_modules/
+*.log

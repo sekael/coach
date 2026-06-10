@@ -1,0 +1,19 @@
+{
+  "gap": {
+    "minLines": 20,
+    "maxLines": 50
+  },
+
+  "hintDepth": "normal",
+
+  "autoSuggest": {
+    "explainBack": true,
+    "predict": true,
+    "postmortem": true
+  },
+
+  "topics": {
+    "neverGapIn": [],
+    "preferGapIn": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "coach",
+  "description": "Pedagogical coaching mode for Claude Code: gap-leaving, escalation order (examples → hints → code), explain-back verification, prediction-before-execution, and end-of-session postmortems. Treats user as a mid-level engineer who wants to grow.",
+  "author": {
+    "name": "Selim Kaelin"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/coach-activate.js",
+            "timeout": 5,
+            "statusMessage": "Loading coach mode..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "coach",
+  "description": "Coaching skills for Claude Code that prioritize engineer growth over throughput.",
+  "owner": {
+    "name": "Selim Kaelin"
+  },
+  "plugins": [
+    {
+      "name": "coach",
+      "description": "Pedagogical coaching skills: /learn, /explain-back, /predict, /postmortem, /ship.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
