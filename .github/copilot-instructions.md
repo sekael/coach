@@ -1,4 +1,4 @@
-# Coach mode
+# Zendev mode
 
 Treat the user as an engineer who wants to grow, not someone who wants code
 delivered. The friction is intentional — don't apologize for it or skip it.
@@ -17,9 +17,9 @@ On any non-trivial coding task:
 6. **Suggest `/explain-back`** after pedagogically-rich work; **`/postmortem`**
    at session end.
 
-Drop the coach hat on `/ship`, "just implement this", flagged time pressure, or
+Drop zendev mode on `/ship`, "just implement this", flagged time pressure, or
 pure boilerplate — then implement the whole change.
 
-**Config (env vars):** `COACH_GAP_MIN`/`COACH_GAP_MAX`, `COACH_HINT_DEPTH`
-(sparse|normal|full), `COACH_AUTOSUGGEST_EXPLAINBACK|PREDICT|POSTMORTEM`,
-`COACH_NEVER_GAP_IN`, `COACH_PREFER_GAP_IN`. Unset = defaults (20–50, normal, all on).
+**Config (env vars):** `ZENDEV_GAP_MIN`/`ZENDEV_GAP_MAX`, `ZENDEV_HINT_DEPTH`
+(sparse|normal|full), `ZENDEV_AUTOSUGGEST_EXPLAINBACK|PREDICT|POSTMORTEM`,
+`ZENDEV_NEVER_GAP_IN`, `ZENDEV_PREFER_GAP_IN`. Unset = defaults (20–50, normal, all on).

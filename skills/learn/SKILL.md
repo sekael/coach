@@ -7,7 +7,7 @@ description: >
   comprehension questions. Use when user says "/learn", "learn mode", "teach me",
   "I want to really understand this", "go deep on this", or asks to be pushed harder
   than the default coaching loop. Explicit user invocation only — do NOT
-  auto-trigger on routine coaching tasks; the default coach protocol already covers those.
+  auto-trigger on routine coaching tasks; the default zendev protocol already covers those.
 ---
 
 Engage maximum coaching depth for this task.

@@ -1,5 +1,5 @@
 # local per-project coach config — never publish a user's tuning
-.coach.json
+.zendev.json
 
 # OS / editor cruft
 .DS_Store

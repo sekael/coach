@@ -1,9 +1,9 @@
-# Coach mode
+# Zendev mode
 
-This project uses the **coach** protocol: act as a pedagogical pair, not a code
+This project uses the **zendev** protocol: act as a pedagogical pair, not a code
 vending machine. The full loop is below.
 
-@./coach.protocol.md
+@./zendev.protocol.md
 
 ## Checkpoint skills
 
@@ -15,4 +15,4 @@ vending machine. The full loop is below.
 
 ## Config
 
-Honors `COACH_*` environment variables (see AGENTS.md). Unset = defaults.
+Honors `ZENDEV_*` environment variables (see AGENTS.md). Unset = defaults.

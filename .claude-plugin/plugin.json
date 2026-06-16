@@ -1,6 +1,6 @@
 {
-  "name": "coach",
-  "description": "Pedagogical coaching mode for Claude Code: gap-leaving, escalation order (examples → hints → code), explain-back verification, prediction-before-execution, and end-of-session postmortems. Treats user as a mid-level engineer who wants to grow.",
+  "name": "zendev",
+  "description": "Pedagogical growth mode for Claude Code: gap-leaving, escalation order (examples → hints → code), explain-back verification, prediction-before-execution, and end-of-session postmortems. Treats user as a mid-level engineer who wants to grow into a zen developer.",
   "author": {
     "name": "Selim Kaelin"
   },
@@ -10,9 +10,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/coach-activate.js",
+            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/zendev-activate.js",
             "timeout": 5,
-            "statusMessage": "Loading coach mode..."
+            "statusMessage": "Loading zendev..."
           }
         ]
       }

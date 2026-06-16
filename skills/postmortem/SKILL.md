@@ -7,7 +7,7 @@ description: >
   user says "/postmortem", "post mortem", "wrap up", "log the lessons", "end of session",
   or finishes a substantive study/coaching session. Auto-trigger at the natural end of any
   session that involved /learn, multiple gap fills, debugging, or architectural decisions
-  when autoSuggest.postmortem is on (see the ACTIVE COACH CONFIG block). Do NOT
+  when autoSuggest.postmortem is on (see the ACTIVE ZENDEV CONFIG block). Do NOT
   auto-trigger after pure /ship work, trivial changes, or
   sessions with no new learning surface.
 ---

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// coach — configuration resolver
+// zendev — configuration resolver
 //
-// Resolves the active coaching knobs by precedence (highest wins):
-//   1. COACH_* environment variables
-//   2. ./.coach.json            (project, relative to cwd)
-//   3. ~/.config/coach/config.json   (global; XDG-aware)
+// Resolves the active growth knobs by precedence (highest wins):
+//   1. ZENDEV_* environment variables
+//   2. ./.zendev.json            (project, relative to cwd)
+//   3. ~/.config/zendev/config.json   (global; XDG-aware)
 //   4. built-in DEFAULTS
 //
 // IMPORTANT: user config never lives in the plugin dir — that's read-only and
@@ -28,19 +28,19 @@ const DEFAULTS = {
 
 function getConfigDir() {
   if (process.env.XDG_CONFIG_HOME) {
-    return path.join(process.env.XDG_CONFIG_HOME, 'coach');
+    return path.join(process.env.XDG_CONFIG_HOME, 'zendev');
   }
   if (process.platform === 'win32') {
     return path.join(
       process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'),
-      'coach'
+      'zendev'
     );
   }
-  return path.join(os.homedir(), '.config', 'coach');
+  return path.join(os.homedir(), '.config', 'zendev');
 }
 
 const globalConfigPath = () => path.join(getConfigDir(), 'config.json');
-const projectConfigPath = () => path.join(process.cwd(), '.coach.json');
+const projectConfigPath = () => path.join(process.cwd(), '.zendev.json');
 
 // --- helpers (provided — use these in resolveConfig) ------------------------
 
@@ -72,7 +72,7 @@ function deepMerge(base, override) {
   return out;
 }
 
-// Build a sparse partial-config from COACH_* env vars. Absent vars are omitted,
+// Build a sparse partial-config from ZENDEV_* env vars. Absent vars are omitted,
 // so this can be deep-merged on top as the highest-precedence layer.
 function envOverrides() {
   const e = process.env;
@@ -81,18 +81,18 @@ function envOverrides() {
   const csv = (v) => (v === undefined ? undefined : v.split(',').map((s) => s.trim()).filter(Boolean));
   const o = {};
   const gap = {};
-  if (num(e.COACH_GAP_MIN) !== undefined) gap.minLines = num(e.COACH_GAP_MIN);
-  if (num(e.COACH_GAP_MAX) !== undefined) gap.maxLines = num(e.COACH_GAP_MAX);
+  if (num(e.ZENDEV_GAP_MIN) !== undefined) gap.minLines = num(e.ZENDEV_GAP_MIN);
+  if (num(e.ZENDEV_GAP_MAX) !== undefined) gap.maxLines = num(e.ZENDEV_GAP_MAX);
   if (Object.keys(gap).length) o.gap = gap;
-  if (e.COACH_HINT_DEPTH !== undefined) o.hintDepth = e.COACH_HINT_DEPTH.toLowerCase();
+  if (e.ZENDEV_HINT_DEPTH !== undefined) o.hintDepth = e.ZENDEV_HINT_DEPTH.toLowerCase();
   const auto = {};
-  if (bool(e.COACH_AUTOSUGGEST_EXPLAINBACK) !== undefined) auto.explainBack = bool(e.COACH_AUTOSUGGEST_EXPLAINBACK);
-  if (bool(e.COACH_AUTOSUGGEST_PREDICT) !== undefined) auto.predict = bool(e.COACH_AUTOSUGGEST_PREDICT);
-  if (bool(e.COACH_AUTOSUGGEST_POSTMORTEM) !== undefined) auto.postmortem = bool(e.COACH_AUTOSUGGEST_POSTMORTEM);
+  if (bool(e.ZENDEV_AUTOSUGGEST_EXPLAINBACK) !== undefined) auto.explainBack = bool(e.ZENDEV_AUTOSUGGEST_EXPLAINBACK);
+  if (bool(e.ZENDEV_AUTOSUGGEST_PREDICT) !== undefined) auto.predict = bool(e.ZENDEV_AUTOSUGGEST_PREDICT);
+  if (bool(e.ZENDEV_AUTOSUGGEST_POSTMORTEM) !== undefined) auto.postmortem = bool(e.ZENDEV_AUTOSUGGEST_POSTMORTEM);
   if (Object.keys(auto).length) o.autoSuggest = auto;
   const topics = {};
-  if (csv(e.COACH_NEVER_GAP_IN) !== undefined) topics.neverGapIn = csv(e.COACH_NEVER_GAP_IN);
-  if (csv(e.COACH_PREFER_GAP_IN) !== undefined) topics.preferGapIn = csv(e.COACH_PREFER_GAP_IN);
+  if (csv(e.ZENDEV_NEVER_GAP_IN) !== undefined) topics.neverGapIn = csv(e.ZENDEV_NEVER_GAP_IN);
+  if (csv(e.ZENDEV_PREFER_GAP_IN) !== undefined) topics.preferGapIn = csv(e.ZENDEV_PREFER_GAP_IN);
   if (Object.keys(topics).length) o.topics = topics;
   return o;
 }
@@ -144,7 +144,7 @@ function validate(c) {
   return { gap: { minLines, maxLines }, hintDepth, autoSuggest, topics };
 }
 
-// CLI: `node hooks/coach-config.js` prints the resolved config for the cwd.
+// CLI: `node hooks/zendev-config.js` prints the resolved config for the cwd.
 if (require.main === module) {
   process.stdout.write(JSON.stringify(resolveConfig(), null, 2) + '\n');
 }

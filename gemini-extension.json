@@ -1,6 +1,6 @@
 {
-  "name": "coach",
-  "description": "Pedagogical coaching mode: gap-leaving, escalation order (examples → hints → code), explain-back, prediction, postmortems. Grows the engineer instead of delivering code.",
+  "name": "zendev",
+  "description": "Pedagogical growth mode: gap-leaving, escalation order (examples → hints → code), explain-back, prediction, postmortems. Grows the engineer instead of delivering code.",
   "version": "1.0.0",
   "contextFileName": "GEMINI.md"
 }

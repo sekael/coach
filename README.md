@@ -1,4 +1,4 @@
-# coach — a coaching plugin for AI coding agents
+# zendev — a pedagogical plugin for AI coding agents
 
 Pedagogical mode for AI pair-programming. Treats you as a mid-level engineer who
 wants to grow, not as someone who wants code delivered. The friction is the point.
@@ -9,18 +9,18 @@ to write — escalating help only as `examples → hints → code` when you're s
 Five checkpoint skills (`/learn`, `/explain-back`, `/predict`, `/postmortem`,
 `/ship`) sharpen or bypass the loop on demand.
 
-The coaching loop lives in [`coach.protocol.md`](./coach.protocol.md) — one source
+The zendev loop lives in [`zendev.protocol.md`](./zendev.protocol.md) — one source
 of truth, surfaced into every supported agent.
 
 ## Install
 
 ### Claude Code (full experience — config + auto-activation)
 ```sh
-/plugin marketplace add sekael/coach
-/plugin install coach@coach
+/plugin marketplace add sekael/zendev
+/plugin install zendev@zendev
 ```
 A `SessionStart` hook injects the protocol with your resolved config every session.
-Skills appear as `coach:learn`, `coach:explain-back`, … invocable via `/learn` etc.
+Skills appear as `zendev:learn`, `zendev:explain-back`, … invocable via `/learn` etc.
 
 ### Other agents (Codex, Gemini, Cursor, Windsurf, Cline, Copilot)
 Copy the relevant adapter into your project — each carries the protocol:
@@ -29,20 +29,20 @@ Copy the relevant adapter into your project — each carries the protocol:
 |----------------|------|
 | Codex / generic | `AGENTS.md` (+ optional `.codex/hooks.json`) |
 | Gemini CLI      | `GEMINI.md` / `gemini-extension.json` |
-| Cursor          | `.cursor/rules/coach.md` |
-| Windsurf        | `.windsurf/rules/coach.md` |
-| Cline           | `.clinerules/coach.md` |
+| Cursor          | `.cursor/rules/zendev.md` |
+| Windsurf        | `.windsurf/rules/zendev.md` |
+| Cline           | `.clinerules/zendev.md` |
 | GitHub Copilot  | `.github/copilot-instructions.md` |
 
 `AGENTS.md` / `GEMINI.md` `@`-import the full protocol; the rule-file editors carry
 a condensed inline version. They can't run the Node config resolver, so they honor
-the `COACH_*` environment variables instead (see Config).
+the `ZENDEV_*` environment variables instead (see Config).
 
 ## Skills
 
 | Skill           | Trigger                          | Purpose |
 |-----------------|----------------------------------|---------|
-| `/learn`        | Explicit only                    | Max-depth coaching: Feynman method, expanded gap, end-quiz. |
+| `/learn`        | Explicit only                    | Max-depth growth: Feynman method, expanded gap, end-quiz. |
 | `/explain-back` | After pedagogically-rich work    | Verify understanding via your explanation + diagnosis. |
 | `/predict`      | Before running new code post-gap | Test your mental model against actual behavior. |
 | `/postmortem`   | End of a substantive session     | Log one revisit-in-a-week item to `~/learning-log.md`. |
@@ -52,9 +52,9 @@ the `COACH_*` environment variables instead (see Config).
 
 Tunable knobs, resolved by precedence (**highest wins**):
 
-1. `COACH_*` environment variables
-2. `./.coach.json` (per-project, in the repo)
-3. `~/.config/coach/config.json` (global; XDG-aware)
+1. `ZENDEV_*` environment variables
+2. `./.zendev.json` (per-project, in the repo)
+3. `~/.config/zendev/config.json` (global; XDG-aware)
 4. built-in defaults
 
 Copy [`config.example.json`](./config.example.json) to either location and edit:
@@ -76,26 +76,26 @@ Copy [`config.example.json`](./config.example.json) to either location and edit:
 | `topics.neverGapIn` | Languages/topics to never carve a gap from (e.g. `["sql"]`). Empty = all topics equal. |
 | `topics.preferGapIn` | When a change spans several, prefer carving the gap here. |
 
-Env var equivalents: `COACH_GAP_MIN`, `COACH_GAP_MAX`, `COACH_HINT_DEPTH`,
-`COACH_AUTOSUGGEST_EXPLAINBACK|PREDICT|POSTMORTEM`, `COACH_NEVER_GAP_IN`,
-`COACH_PREFER_GAP_IN` (comma-separated). Invalid values fall back to the default —
+Env var equivalents: `ZENDEV_GAP_MIN`, `ZENDEV_GAP_MAX`, `ZENDEV_HINT_DEPTH`,
+`ZENDEV_AUTOSUGGEST_EXPLAINBACK|PREDICT|POSTMORTEM`, `ZENDEV_NEVER_GAP_IN`,
+`ZENDEV_PREFER_GAP_IN` (comma-separated). Invalid values fall back to the default —
 the resolver never crashes a session.
 
-Inspect what's active: the `ACTIVE COACH CONFIG` block injected at session start
+Inspect what's active: the `ACTIVE ZENDEV CONFIG` block injected at session start
 shows the resolved knobs. Or run:
 ```sh
-node hooks/coach-config.js   # prints the resolved config for the current dir
+node hooks/zendev-config.js   # prints the resolved config for the current dir
 ```
 
 ## Layout
 
 ```
-coach/
+zendev/
 ├── .claude-plugin/{plugin.json, marketplace.json}
-├── coach.protocol.md         ← the loop (single source of truth)
+├── zendev.protocol.md        ← the loop (single source of truth)
 ├── hooks/
-│   ├── coach-config.js        ← config resolver (env → project → global → defaults)
-│   └── coach-activate.js      ← SessionStart: inject resolved protocol
+│   ├── zendev-config.js       ← config resolver (env → project → global → defaults)
+│   └── zendev-activate.js     ← SessionStart: inject resolved protocol
 ├── skills/{learn,explain-back,predict,postmortem,ship}/SKILL.md
 ├── config.example.json
 ├── AGENTS.md / GEMINI.md / gemini-extension.json
@@ -104,7 +104,7 @@ coach/
 
 ## Iteration
 
-`coach.protocol.md` and the skill `description` lines are living. After a week or
+`zendev.protocol.md` and the skill `description` lines are living. After a week or
 two, review `~/learning-log.md` and tighten where the agent finds loopholes, loosen
 where friction is purely annoying. The adapters and Claude hook both read the
 protocol, so edits propagate from one place.
